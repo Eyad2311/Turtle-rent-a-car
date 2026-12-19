@@ -40,11 +40,11 @@
 }
 
 /* Swap logos in dark mode */
-#dark-mode-toggle:checked ~ .site-wrapper .logo-light {
+#dark-mode-toggle:checked ~ .site-wrapper .logo img.logo-light {
     display: none;
 }
 
-#dark-mode-toggle:checked ~ .site-wrapper .logo-dark {
+#dark-mode-toggle:checked ~ .site-wrapper .logo img.logo-dark {
     display: block;
 }
 
@@ -155,10 +155,9 @@ nav {
 }
 
 .hero-card {
-    height: 400px;
     flex: 0 0 380px;
     background: var(--card-bg);
-    backdrop-filter: blur(0px);
+    backdrop-filter: blur(5px);
     color: var(--text-color);
     padding: 2rem;
     border-radius: 16px;
@@ -234,7 +233,7 @@ nav {
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--dropdown-text);
+        background: var(--dropdown-bg);
         padding: 1rem 5%;
         margin-right: 0;
         gap: 1rem;

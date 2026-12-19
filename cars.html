@@ -5,29 +5,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cars & Price - Turtle Rent A Car</title>
-    <link rel="icon" href="images/company_logo.png">
+    <link rel="icon" href="images/light_logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!--The navigation bar-->
-    <nav>
-        <div class="logo">
-            <a href="index.html"><img src="images/company_logo.png" alt="Company logo"></a>
-        </div>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">
-        <ul class="nav-links">
-            <li><a href="index.html" class="btn">Home</a></li>
-            <li><a href="cars.html" class="btn">Cars</a></li>
-            <li><a href="about.html" class="btn">About & FAQ</a></li>
-            <li><a href="contact.html" class="btn">Contact us</a></li>
-        </ul>
+    <!-- Hidden checkbox for darkmode-->
+    <input type="checkbox" id="dark-mode-toggle" class="dark-mode-toggle">
 
-        <div class="btns">
-            <a href="booking.html" class="btn">Book now</a>
-        </div>
-        <label for="menu-toggle" class="hamburger">&#9776;</label>
-    </nav>
+    <div class="site-wrapper">
+        <!--The navigation bar-->
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/light_logo.png" alt="Turtle Rent A Car" class="logo-light">
+                    <img src="images/dark_logo.png" alt="Turtle Rent A Car" class="logo-dark">
+                </a>
+            </div>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cars.html" class="active">Gallery</a></li>
+                <li><a href="about.html">About & FAQ</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+
+            <div class="btns">
+                <a href="booking.html" class="btn">Book now</a>
+            </div>
+
+            <!-- Dark mode toggle button -->
+            <label for="dark-mode-toggle" class="theme-btn" title="Toggle Dark Mode">🌙</label>
+
+            <!-- Mobile menu hamburger icon -->
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+        </nav>
+    </div>
 </body>
 
 </html>
