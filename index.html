@@ -5,31 +5,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Turtle Rent a car</title>
-    <link rel="icon" href="images/company_logo.png">
+    <link rel="icon" href="images/light_logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!--The navigation bar-->
-    <nav>
-        <div class="logo">
-            <a href="index.html"><img src="images/company_logo.png" alt="Company logo"></a>
-        </div>
+    <!-- 1. Hidden checkbox at the very top of body -->
+    <input type="checkbox" id="dark-mode-toggle" class="dark-mode-toggle">
 
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <div class="site-wrapper">
+        <!-- The Navigation bar -->
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/light_logo.png" alt="Turtle Rent A Car" class="logo-light">
+                    <img src="images/dark_logo.png" alt="Turtle Rent A Car" class="logo-dark">
+                </a>
+            </div>
 
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="cars.html">Cars</a></li>
-            <li><a href="about.html">About & FAQ</a></li>
-            <li><a href="contact.html">Contact us</a></li>
-        </ul>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
-        <div class="btns">
-            <a href="booking.html" class="btn">Book now</a>
-        </div>
-        <label for="menu-toggle" class="hamburger">&#9776;</label>
-    </nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="cars.html">Gallery</a></li>
+                <li><a href="about.html">About &amp; FAQ</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+
+            <div class="btns">
+                <a href="booking.html" class="btn">Book now</a>
+            </div>
+
+            <!-- Dark mode toggle button -->
+            <label for="dark-mode-toggle" class="theme-btn" title="Toggle Dark Mode">🌙</label>
+
+            <!-- Mobile menu hamburger icon -->
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+        </nav>
+
+        <header class="hero">
+            <!-- Left Card -->
+            <div class="hero-card">
+                <h2>Rent a Car in North Cyprus</h2>
+                <p>Transparent daily rates in TL with free pickup options.</p>
+                <ul class="key-facts">
+                    <li><strong>Opening Hours:</strong> Daily, 08:00 – 22:00</li>
+                    <li><strong>Locations:</strong> Ercan Airport, Kyrenia, Nicosia, Famagusta</li>
+                    <li><strong>Fleet:</strong> Economy, Compact, SUV &amp; Luxury</li>
+                    <li><strong>Discounts:</strong> 5% off 5+ days &amp; Student rates</li>
+                </ul>
+                <a href="booking.html" class="btn hero-btn">Find &amp; Book Your Car</a>
+            </div>
+
+            <!-- Right Text -->
+            <div class="hero-text">
+                <h1>Explore North Cyprus Your Way</h1>
+                <p>
+                    Economy, Compact, SUV, and Luxury cars ready for the road.
+                    Affordable daily prices in TL with optional full insurance,
+                    child seats, and 24/7 airport drop-off.
+                </p>
+            </div>
+        </header>
+    </div>
 </body>
 
 </html>
