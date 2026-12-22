@@ -40,6 +40,150 @@
             <!-- Mobile menu hamburger icon -->
             <label for="menu-toggle" class="hamburger">&#9776;</label>
         </nav>
+
+        <!-- Page Content -->
+        <main class="booking-section">
+            <div class="booking-header">
+                <h1>Online Booking</h1>
+                <p class="section-subtitle">Please fill in your information to calculate your price</p>
+            </div>
+
+            <div class="booking-layout">
+                <!--Section-1: Booking form-->
+                <div class="form-container">
+                    <form id="booking-form">
+                        <h2>Reservation details</h2>
+
+                        <!--Name (normal textbox)-->
+                        <label for="fullName">Name &amp; Surname</label>
+                        <input type="text" id="fullName" placeholder="eg. Gorkem Akdur">
+                        <span id="nameError" class="field-error"></span>
+
+                        <!--Phone number (tel input)-->
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" placeholder="05XXXXXXXXX" maxlength="11">
+                        <span id="phoneError" class="field-error"></span>
+
+                        <!--email (required email format)-->
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="eg. example@email.com">
+                        <span id="emailError" class="field-error"></span>
+
+                        <!--Pick-up Date & Location-->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pickupDate">Pick-up Date</label>
+                                <input type="date" id="pickupDate">
+                                <span id="dateError" class="field-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Pick-up Location</label>
+                                <select id="location">
+                                    <option value="">-- Please choose --</option>
+                                    <option value="Ercan Airport">Ercan Airport</option>
+                                    <option value="Nicosia">Lefkosa(Nicosia)</option>
+                                    <option value="Kyrenia">Girne(Kyrenia)</option>
+                                    <option value="Famagusta">Magusa(Famagusta)</option>
+                                </select>
+                                <span id="locationError" class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <!--Car class (dropdown menu)-->
+                        <label for="carClass">Car Class</label>
+                        <select id="carClass" onchange="updateDailyPrice()">
+                            <option value="">-- Please choose --</option>
+                            <option value="1450" data-name="Economy">Economy (starting from 1450 &#8378;/day)</option>
+                            <option value="1900" data-name="Compact">Compact (starting from 1900 &#8378;/day)</option>
+                            <option value="2950" data-name="SUV">SUV (starting from 2950 &#8378;/day)</option>
+                            <option value="4500" data-name="Luxury">Luxury (starting from 4500 &#8378;/day)</option>
+                        </select>
+                        <span id="carClassError" class="field-error"></span>
+
+                        <!--daily price (changes according to choosen class)-->
+                        <div id="dailyPriceDisplay" class="daily-price-box">
+                            Daily Price: <strong>0.00 &#8378;</strong>
+                        </div>
+
+                        <!--Rental days (number b/n 1-30)-->
+                        <label for="rentalDays">Rental Days (1-30)</label>
+                        <input type="number" id="rentalDays" min="1" max="30" placeholder="Enter number of days">
+                        <span id="daysError" class="field-error"></span>
+
+                        <!--Extras ( optional checkboxes)-->
+                        <fieldset class="booking-fieldset">
+                            <legend>Extras (optional)</legend>
+                            <!--extra 1-->
+                            <label class="inline-option">
+                                <input type="checkbox" name="extras" value="250" data-label="Child Seat">Child Seat (250
+                                &#8378;)
+                            </label>
+                            <!--extra 2-->
+                            <label class="inline-option">
+                                <input type="checkbox" name="extras" value="300" data-label="Extra Driver">Extra Driver
+                                (300 &#8378;)
+                            </label>
+                            <!--extra 3-->
+                            <label class="inline-option">
+                                <input type="checkbox" name="extras" value="400" data-label="Full Insurance">Full
+                                Insurance
+                                (400 &#8378;)
+                            </label>
+                        </fieldset>
+
+                        <!--Customer type (dropdown menu)-->
+                        <label for="customerType">Customer Type</label>
+                        <select id="customerType">
+                            <option value="Standard">Standard (0&percnt; discount)</option>
+                            <option value="Student">Student (15&percnt; discount)</option>
+                            <option value="CIU Staff">CIU Staff (10&percnt; discount)</option>
+                            <option value="Loyalty Card">Loyalty Card (5&percnt; discount)</option>
+                        </select>
+
+                        <!--Payment method (radio buttons)-->
+                        <fieldset class="booking-fieldset">
+                            <legend>Payment Method</legend>
+                            <label class="inline-option">
+                                <input type="radio" name="paymentMethod" value="Pay on pick-up">
+                                Pay on Pick-up
+                            </label>
+                            <label class="inline-option">
+                                <input type="radio" name="paymentMethod" value="Pay online">
+                                Pay Online
+                            </label>
+                        </fieldset>
+                        <span id="paymentError" class="field-error"></span>
+
+                        <!--Optional notes-->
+                        <label for="notes">Additional Note (optional)</label>
+                        <textarea id="notes" rows="3"
+                            placeholder="preferred car model, color, or other requests..."></textarea>
+
+                        <!--Buttons-->
+                        <div class="booking-buttons">
+                            <button type="button" class="btn" onclick="calculatePrice()">Calculate Price</button>
+                            <button type="button" class="btn" onclick="bookNow()">Book Now</button>
+                            <button type="button" class="btn btn-reset" onclick="resetBooking()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!--Section-2: Pricing details & Confirmation-->
+                <div class="booking-summary">
+                    <div class="summary-card">
+                        <h2>Price Breakdown</h2>
+                        <div id="priceBreakdown">
+                            <p class="summary-placeholder">Select your options and click
+                                <strong>Calculate Price</strong> to see full details
+                            </p>
+                        </div>
+                    </div>
+                    <div id="bookingMessage" class="booking-message"></div>
+                </div>
+            </div>
+        </main>
+
         <!-- Footer -->
         <footer class="footer">
             <div class="footer-content">
